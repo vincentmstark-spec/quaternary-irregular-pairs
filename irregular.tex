@@ -1,0 +1,170 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.96in,top=.94in,bottom=.95in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref,fancyhdr}
+\definecolor{ink}{HTML}{153349}
+\definecolor{accent}{HTML}{00695D}
+\hypersetup{hypertexnames=false,colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,pdfauthor={Vincent M. Stark},pdftitle={Irregular pairs and a finite-field bound for quaternary codes}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}QUATERNARY CODES\quad / \quad IRREGULAR PAIRS}
+\fancyhead[R]{\small\sffamily\color{ink}RESEARCH PREPRINT}
+\fancyfoot[L]{\small\sffamily\color{ink}Vincent M. Stark\enspace / \enspace December 2026}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\head}[1]{\par\smallskip{\large\sffamily\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\subh}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\par\nobreak}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\begin{document}
+{\LARGE\sffamily\bfseries\color{ink}Irregular pairs and a finite-field bound\\[2pt] for quaternary codes\par}
+{\sffamily\large Vincent M. Stark}\quad{\small\sffamily\href{https://orcid.org/0009-0007-8910-7064}{ORCID 0009-0007-8910-7064}}\par
+
+\textbf{Abstract.} We prove \(A_4(11,8)\le57\) and hence \(A_4(12,8)\le228\). A set of 58 words of length eleven and minimum distance eight would have to contain at least 34 pairs agreeing in one or two positions. This follows from a general bound using the rank of an incidence matrix over a finite field and the isolated edges in a graph of nonorthogonal rows. The local agreement budgets of the code force at most 33 such pairs once a full symbol class has been ruled out. The argument requires no exhaustive search.
+
+\head{1\quad The question}
+Let \(A_q(n,d)\) denote the maximum size of a length-\(n\) code over \(q\) symbols with Hamming distance at least \(d\) between distinct words. Linearity is never assumed. Write \(g(x,y)\) for the number of coordinates on which two words agree.
+
+Polak [1, Proposition 2.4] proved \(A_4(11,8)\le60\) using a divisibility argument. The general quaternary table [2] records the resulting bound 240 for \(A_4(12,8)\). A subsequent certificate of Vander Galien [3] gives 235 there. We prove the following improvements.
+
+\textbf{Theorem 1.}
+\[
+             48\le A_4(11,8)\le57,\qquad 145\le A_4(12,8)\le228 .
+\]
+The lower bounds are the existing ones in [2]. Only the two upper bounds are claimed here. Splitting a length-twelve code according to one symbol and deleting that position leaves four length-eleven codes of the same minimum distance. Thus it suffices to exclude 58 words at length eleven. Any larger code would contain such a subset.
+
+Following Polak, call a pair of distinct words \emph{irregular} if \(0<g(x,y)<n-d\). In the length-eleven problem \(g\le3\), so these are exactly the pairs whose incidence vectors have nonzero inner product modulo three. This leads to a graph in which the sparsity of the edge set and the linear dependencies between rows constrain each other.
+
+\newpage
+\head{2\quad A lower bound on irregular pairs}
+\textbf{Lemma 2.} Let \(p\) be an odd prime with \(p\nmid nq\) and \(n>2p\). Suppose \(M\) words over \(q\) letters have length \(n\) and minimum distance at least \(n-p\). Let \(I\) be the number of unordered pairs with \(1\le g\le p-1\). Set \(D=1+n(q-1)\). Then for some integer \(0\le s\le\lfloor D/2\rfloor\),
+\[
+  3(M-D+2s)-2I
+       \ \le\ \min\left\{\left\lfloor\frac M2\right\rfloor,
+                              \frac{p^s-1}{p-1}\right\}.                 \tag{1}
+\]
+Moreover, any set of vertices meeting every irregular pair has size at least \(M-D\).
+
+\textit{Proof.} Replace each letter by the corresponding standard basis vector in \(\F_p^q\). For each word \(x\) let \(v_x\in\F_p^{nq}\) be the concatenation of the resulting vectors. All rows lie in the space \(W\) of vectors with equal sums on the \(n\) coordinate blocks. This space has dimension \(D\). It is the orthogonal direct sum of the \(n\) individual spaces of vectors with coordinate sum zero and the line of the all-ones vector. Each summand is nondegenerate since \(q\) and \(nq\) are units in the field.
+
+Let \(U\) be the row span, \(R=U\cap U^\perp\), and \(s=\dim R\), with orthogonality taken inside \(W\). The Gram matrix \(G=(v_x\cdot v_y)_{x,y}\) has rank \(r=\dim U-s\). Indeed, linear combinations of rows map onto \(U\), and their images pair to zero with all rows precisely when they belong to \(R\). Since \(R\subseteq U^\perp\),
+\[
+                     r+2s=\dim U+s\le D.                               \tag{2}
+\]
+The diagonal of \(G\) is \(n\ne0\) in the field. Join two words by an edge when their pair is irregular. All off-diagonal entries outside the edges are zero. Every independent set indexes a nonsingular diagonal submatrix, so its size is at most \(r\). This proves the vertex cover assertion by taking complements.
+
+\subh{Counting isolated edges}
+Let \(u\) count the connected components consisting of a single edge. Every connected component with \(e\ge2\) edges has a vertex cover of size at most \(\lceil e/2\rceil\le2e/3\). To see this, take a spanning tree, choose a root and first assign the edges outside the tree to arbitrary endpoints.
+
+\newpage
+\head{3\quad The role of the radical}
+Process the nonroot vertices from the leaves upward. If the current vertex has been assigned an odd number of edges, assign its parent edge to it. Otherwise assign that edge to the parent. Only the root can finish with an odd number. Pair edges assigned to the same vertex. Each pair is covered by one vertex, with at most one edge left over. This proves the stated bound.
+
+Taking one endpoint of every isolated edge in addition gives
+\[
+      M-r\le u+\tfrac23(I-u),\qquad
+      u\ge3(M-r)-2I\ge3(M-D+2s)-2I .
+\]
+Of course \(u\le\lfloor M/2\rfloor\). To obtain the other upper bound in (1), let \(u_0\) count just those isolated edges whose \(2\times2\) Gram block is singular. A nonsingular isolated block contributes rank two instead of the one supplied by an independent set. As distinct components are orthogonal, we can improve the rank estimate by \(u-u_0\). Thus
+\[
+           3(M-r)-2I\le u-3(u-u_0)\le u_0.                             \tag{3}
+\]
+
+On an isolated edge \(xy\) with a singular block, \(g(x,y)^2=n^2\) in the field. Consequently one of \(v_x+v_y\) and \(v_x-v_y\) is orthogonal to both rows. It is nonzero and orthogonal to every other row as well, so spans a line in \(R\).
+
+These lines are different for different such edges. For a sum, each coordinate block has support equal to the set of the two letters used, a singleton when they agree since \(p\) is odd. For a difference, the blocks at agreements vanish. There is at least one such block, so a difference cannot represent the same line as a sum. If two sums represent the same line, a word of the second pair agrees with at least one member of the first in every position. This would require at least \(n>2p\) total agreements with those two distinct words, which is impossible. For two differences, a nonzero block has entries \(1,-1\). The scalar of proportionality must be \(1\) or \(-1\). After a possible reversal the first words agree at all \(n-g(x,y)>p\) unequal positions of the first pair, again impossible.
+
+Thus \(u_0\le (p^s-1)/(p-1)\), the number of lines in \(R\). Together with (2) and (3) this proves (1). \hfill\(\square\)
+
+This argument is related to the question of how many nonorthogonal pairs are forced in an oversized family of incidence vectors, as in the Oddtown problem [4]. The use of a nonzero diagonal and independent sets is standard. The extra step here distinguishes singular isolated pairs through the supports of codeword sums and differences.
+
+\newpage
+\head{4\quad Applying the bound at length eleven}
+Suppose 58 words of minimum distance eight exist. Apply Lemma 2 with \(p=3\), \(q=4\), \(n=11\), so \(D=34\). If \(I\le33\), the left side of (1) is at least \(6+6s\). The first few values already give a contradiction.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\(s\)&0&1&2&3&4\\\midrule
+Lower bound \(6+6s\)&6&12&18&24&30\\
+Upper bound \(\min(29,(3^s-1)/2)\)&0&1&4&13&29\\
+\bottomrule
+\end{tabular}
+\end{center}
+For all \(s\ge4\) the lower bound exceeds 29. We conclude that
+\[
+                           I\ge34.                                    \tag{4}
+\]
+Also every vertex cover of this graph has size at least \(58-34=24\).
+
+\subh{Agreement counts inside a block}
+A block consists of the words with a specified symbol in a specified column. A pair in a block has at most two agreements among the other ten positions. Write \(b(a)\) for the minimum of \(\sum_{j=1}^4\binom{m_j}{2}\) over four nonnegative integers summing to \(a\). The minimum occurs when the parts differ by at most one, as moving a unit from a larger part to a smaller one decreases the sum whenever the difference is at least two. For a block \(B\) of size \(a\) we have
+\[
+      \ell(B):=\sum_{\{x,y\}\subseteq B}(3-g(x,y))
+        \le L(a):=2\binom a2-10b(a).
+\]
+Indeed each other position accounts for at least \(b(a)\) agreements. All pair sums here are over unordered pairs of distinct words. Applying this count to any 17 rows in a block rules out blocks of size at least 17. Therefore all block sizes are at least \(58-3\cdot16=10\).
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+\(a\)&10&11&12&13&14&15&16&17\\\midrule
+\(b(a)\)&8&10&12&15&18&21&24&28\\
+\(L(a)\)&10&10&12&6&2&0&0&\(-8\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each pair occurs in \(g\) blocks. Its contribution to \(\sum_B\ell(B)\) is \(g(3-g)\), equal to two for an irregular pair and zero otherwise. Hence
+\[
+                            2I=\sum_B\ell(B).                          \tag{5}
+\]
+
+\newpage
+\head{5\quad Excluding a full block}
+Call a block \emph{full} if it has size 16. A full block has four of each symbol in every other position, since \(L(16)=0\) forces equality in all ten minimizations. For any outside word \(x\), the sum of \(g(x,y)\) over its 16 members is \(10\cdot4=40\), which is not divisible by three. At least one such pair must be irregular. There are 42 outside words, so the full block meets at least 42 different edges. Its 16 vertices and one endpoint of each remaining edge form a cover. This implies
+\[
+                      24\le16+I-42,\quad I\ge50.                       \tag{6}
+\]
+We show that this is impossible. The partitions of 58 into four parts at most 16 are obtained by partitioning the deficit \(64-58=6\) into at most four parts.
+\begin{center}
+\begin{tabular}{@{}lrr@{\qquad}lrr@{}}
+\toprule
+Sizes&Full&\(\sum L\)&Sizes&Full&\(\sum L\)\\\midrule
+\(16,16,16,10\)&3&10 & \(16,15,14,13\)&1&8\\
+\(16,16,15,11\)&2&10 & \(16,14,14,14\)&1&6\\
+\(16,16,14,12\)&2&14 & \(15,15,15,13\)&0&6\\
+\(16,16,13,13\)&2&12 & \(15,15,14,14\)&0&4\\
+\(16,15,15,12\)&1&12 &&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+Let \(k\) count the columns containing full blocks. In a column with a block of size at most 12 and a full block, subtract at least \(k-1\) from its displayed bound. Indeed, in every other column with a full block the smaller block has a class of size four by the balance of the full block. This raises the minimum by at least one there. Also, if there are \(h\) columns of type \((16,16,13,13)\), subtract \(2(h-1)\) in each of them. Each of its two 13-blocks meets two full blocks in each of the other \(h-1\) columns of this type. Two classes of size four are incompatible with a minimizing split of 13.
+
+If \(1\le k\le4\), the total is at most \(66+8k\le98\). For \(5\le k\le7\), each of the \(k\) columns contributes at most ten after the reductions, except possibly one column with \(h=1\) contributing twelve. Thus the total is at most \(66+4k+2\le96\). For \(8\le k\le11\), each column contributes at most eight except possibly two columns of type \((16,16,13,13)\), each contributing at most twelve. Thus the total is at most \(88+8=96\). In every case (5) contradicts (6).
+
+It follows that \(k=0\). The last two types without full blocks give \(2I\le11\cdot6=66\), contradicting (4). This proves Theorem 1. \hfill\(\square\)
+
+\newpage
+\head{6\quad Checks and implications}
+\subh{What changes for a designer}
+With \(t\) unknown substitutions and \(e\) erasures in specified positions, minimum distance \(2t+e+1\) is necessary and sufficient for guaranteed recovery. If two words could yield the same reading, all their differences would be in the erasures or in one of the two error sets. Conversely, at distance at most \(2t+e\), erasing up to \(e\) differing positions and dividing the remaining differences into two sets of size at most \(t\) constructs such an ambiguity.
+
+For \(t=3\), \(e=1\), Theorem 1 shows that 58, 59 or 60 labels require at least twelve positions. The existing lower bound at length twelve also supplies such sets. A simple example uses the 64 affine functions
+\[
+                 (x,y)\longmapsto ax+by+c,\qquad a,b,c\in\F_4,
+\]
+evaluated at the twelve points of \(S\times\F_4\), where \(S\) is any three-element subset of \(\F_4\). A nonzero difference has at most four zeros. If \(b\) differs it has one zero for each \(x\), and if only \(a,c\) vary it vanishes on at most one entire row. Taking 15 groups of four functions with fixed \(a,b\) and varying \(c\) gives 60 labels with equal symbol counts in every position. This elementary example suffices for the length claim.
+
+\subh{Verification}
+The proof is independent of the auxiliary program \texttt{rank118.py}. Running it with ordinary Python 3 checks the tables and the numerical comparisons. It also enumerates the \(\binom{19}{11}=75{,}582\) multisets of eleven column types. For each pair of columns the program lower bounds the number of agreements in each block by requiring four members in every class of a full block in the other column. This more detailed check gives at most 88 for \(2I\), and at most 66 when there is no full block. It is a check on the arithmetic. The rank and support arguments are supplied above.
+
+\subh{Attribution and references}
+Vincent M. Stark set the research objective and verification requirements. OpenAI Codex (GPT-6) developed the proofs, wrote and ran the checks and drafted the manuscript. The proposed bounds await independent mathematical review.
+
+\fontsize{9.35}{11.4}\selectfont
+[1] S. C. Polak, \doi{10.1007/s10623-017-0366-0}{New nonbinary code bounds based on divisibility arguments}, \textit{Designs, Codes and Cryptography} 86 (2018), 861--874. \href{https://arxiv.org/abs/1606.05144}{arXiv:1606.05144}.
+
+[2] A. E. Brouwer, \href{https://aeb.win.tue.nl/codes/quaternary-1.html}{Small quaternary codes}, table of general quaternary codes, consulted in December 2026.
+
+[3] C. Vander Galien, \doi{10.5281/zenodo.25164848}{New lower bounds and exact values for subspace codes, permutation codes and difference triangle sets, and upper bounds for non-binary codes}, Zenodo v1.1, December 2026. The pair certificate for \(A_4(12,8)\) excludes 236 words.
+
+[4] J. O'Neill, \href{https://arxiv.org/abs/2109.09925}{A short note on supersaturation for oddtown and eventown}, arXiv:2109.09925.
+\end{document}
+
